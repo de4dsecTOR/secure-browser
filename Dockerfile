@@ -18,6 +18,8 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-ENTRYPOINT ["/usr/bin/tini","--"]
+COPY entrypoint.sh /entrypoint.sh
 
-CMD ["firefox-esr"]
+RUN chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/usr/bin/tini","--","/entrypoint.sh"]
