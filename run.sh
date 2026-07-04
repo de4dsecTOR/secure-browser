@@ -1,17 +1,24 @@
 #!/bin/bash
-set -e
+set -Eeuo pipefail
 
-IMAGE="secure-browser"
+IMAGE_NAME="secure-browser"
 
-echo "[+] Building image..."
-docker build -t "$IMAGE" .
+echo "[1/3] Checking Docker..."
 
-echo "[+] Launching Firefox..."
+docker info >/dev/null
 
-xhost +SI:localuser:$(whoami) >/dev/null 2>&1
+echo "[2/3] Building image..."
+
+docker build \
+    -t "$IMAGE_NAME" \
+    .
+
+echo "[3/3] Launching Firefox..."
+
+xhost +SI:localuser:$(whoami) >/dev/null 2>&1 || true
 
 docker run --rm \
     --name secure-browser \
-    -e DISPLAY=$DISPLAY \
+    -e DISPLAY="$DISPLAY" \
     -v /tmp/.X11-unix:/tmp/.X11-unix:rw \
-    "$IMAGE"
+    "$IMAGE_NAME"
