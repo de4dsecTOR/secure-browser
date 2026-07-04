@@ -10,6 +10,9 @@ docker info >/dev/null
 echo "[2/3] Building image..."
 
 docker build \
+	--build-arg UID=$(id -u) \
+    --build-arg GID=$(id -g) \
+    --build-arg USERNAME=$(whoami) \
     -t "$IMAGE_NAME" \
     .
 
