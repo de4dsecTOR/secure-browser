@@ -38,12 +38,14 @@ RUN useradd \
     --shell /bin/bash \
     ${USERNAME}
 
-COPY entrypoint.sh /entrypoint.sh
+COPY docker/entrypoint.sh /entrypoint.sh
 
 RUN chmod +x /entrypoint.sh
 
 USER ${USERNAME}
 
 WORKDIR /home/${USERNAME}
+
+COPY config /config
 
 ENTRYPOINT ["/usr/bin/tini","--","/entrypoint.sh"]

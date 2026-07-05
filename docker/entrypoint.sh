@@ -5,9 +5,14 @@ echo "[+] Running as:"
 id
 whoami
 
-echo "[+] Creating temporary Firefox profile..."
+mkdir -p /tmp/firefox
 
-PROFILE=$(mktemp -d)
+PROFILE=$(mktemp -d /tmp/firefox/profile-XXXXXX)
+
+echo "[+] Using privacy profile: $PRIVACY_PROFILE"
+
+cp "/config/${PRIVACY_PROFILE}.js" \
+   "$PROFILE/user.js"
 
 echo "[+] Profile: $PROFILE"
 
@@ -18,7 +23,6 @@ cleanup() {
 
 trap cleanup EXIT INT TERM
 
-# Launch Firefox (do NOT use exec)
 firefox-esr \
     --new-instance \
     --no-remote \
@@ -26,6 +30,6 @@ firefox-esr \
 
 EXIT_CODE=$?
 
-echo "[+] Firefox exited with code $EXIT_CODE"
+echo "[+] Firefox exited."
 
 exit "$EXIT_CODE"

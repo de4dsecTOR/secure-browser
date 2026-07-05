@@ -1,0 +1,48 @@
+#!/bin/bash
+set -Eeuo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+LIB_DIR="$PROJECT_DIR/lib"
+
+COMMAND="${1:-launch}"
+
+case "$COMMAND" in
+
+    launch)
+        exec "$LIB_DIR/launch.sh"
+        ;;
+
+    doctor)
+        exec "$LIB_DIR/doctor.sh"
+        ;;
+
+    repair)
+        exec "$LIB_DIR/repair.sh"
+        ;;
+
+    setup)
+        exec "$LIB_DIR/setup.sh"
+        ;;
+
+    uninstall)
+        exec "$LIB_DIR/uninstall.sh"
+        ;;
+
+    version)
+        exec "$LIB_DIR/version.sh"
+        ;;
+
+    help|-h|--help)
+        exec "$LIB_DIR/help.sh"
+        ;;
+
+    *)
+        echo "Unknown command: $COMMAND"
+        echo
+        echo "Run:"
+        echo "    secure-browser help"
+        exit 1
+        ;;
+
+esac
